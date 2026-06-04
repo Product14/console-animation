@@ -9,7 +9,6 @@ export default function DashboardWithAnimation() {
     if (!containerRef.current) return;
 
     let tableAnimation: gsap.core.Tween | null = null;
-    let ctaTimeline: gsap.core.Timeline | null = null;
     let clonedRows: Node[] = [];
 
     // Wait for DOM to fully render
@@ -42,7 +41,7 @@ export default function DashboardWithAnimation() {
           // Create infinite scroll animation
           tableAnimation = gsap.to(rowsContainer, {
             y: -totalHeight,
-            duration: 20,
+            duration: 4,
             ease: "none",
             repeat: -1,
             onRepeat: () => {
@@ -52,51 +51,20 @@ export default function DashboardWithAnimation() {
         }
       }
 
-      // ============ APPLYING SMART MATCH CTA ANIMATION ============
-      // Find the Applying Smart Match button
-      const ctaButton = containerRef.current?.querySelector(
-        'div[style*="linear-gradient(91.3053deg"]'
+
+      // ============ CTA ICON ANIMATION ============
+      const ctaIcon = containerRef.current?.querySelector(
+        'div[style*="linear-gradient(90deg"] svg'
       );
 
-      if (ctaButton) {
-        console.log("Found CTA button - adding animation");
-
-        // Create pulsing animation timeline
-        ctaTimeline = gsap.timeline({ repeat: -1 });
-
-        // Pulse scale
-        ctaTimeline.to(ctaButton, {
-          scale: 1.05,
-          duration: 0.8,
-          ease: "power1.inOut",
-        });
-
-        ctaTimeline.to(ctaButton, {
-          scale: 1,
-          duration: 0.8,
-          ease: "power1.inOut",
-        });
-
-        // Add glow effect animation (preserving gradient colors)
-        gsap.to(ctaButton, {
-          boxShadow: "0px 4px 20px rgba(127, 106, 242, 0.8), 0px 8px 32px rgba(127, 106, 242, 0.4)",
-          duration: 1.6,
-          ease: "power1.inOut",
+      if (ctaIcon) {
+        gsap.to(ctaIcon, {
+          rotation: 360,
+          duration: 3,
+          ease: "none",
           repeat: -1,
-          yoyo: true,
+          transformOrigin: "50% 50%",
         });
-
-        // Animate the loading spinner inside
-        const spinner = ctaButton.querySelector("circle");
-        if (spinner) {
-          gsap.to(spinner, {
-            rotation: 360,
-            duration: 1.5,
-            ease: "none",
-            repeat: -1,
-            transformOrigin: "50% 50%",
-          });
-        }
       }
 
       // ============ GRADIENT OVERLAY ANIMATION ============
@@ -122,9 +90,6 @@ export default function DashboardWithAnimation() {
       clearTimeout(timeoutId);
       if (tableAnimation) {
         tableAnimation.kill();
-      }
-      if (ctaTimeline) {
-        ctaTimeline.kill();
       }
       // Remove cloned rows
       if (clonedRows.length > 0 && containerRef.current) {

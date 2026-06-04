@@ -6,7 +6,7 @@ import imgVehicle5 from "./a8833f94fcd1553405d318f10efbfb3d279182b6.png";
 import imgAvatar from "./3d2f716baa585f0a0eaedcf9fe1235868ac32c54.png";
 
 const CTA_GRADIENT =
-  "linear-gradient(91.3053deg, rgb(127, 106, 242) 0%, rgb(93, 56, 242) 50%, rgb(70, 0, 242) 100%)";
+  "linear-gradient(90deg, rgba(127, 106, 242, 0) 0%, rgb(127, 106, 242) 20%, rgb(93, 56, 242) 50%, rgb(70, 0, 242) 80%, rgba(70, 0, 242, 0) 100%)";
 const OVERLAY_GRADIENT =
   "linear-gradient(167.218deg, rgba(127, 106, 242, 0.35) 0%, rgba(255, 255, 255, 0) 72%)";
 
@@ -303,6 +303,16 @@ export default function Frame2147240757() {
                   className="pointer-events-none absolute inset-0 z-[5]"
                   style={{ background: OVERLAY_GRADIENT, opacity: 1 }}
                 />
+                <div
+                  className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 px-10 py-3 text-white"
+                  style={{ background: CTA_GRADIENT, borderRadius: 0 }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" className="shrink-0" fill="none">
+                    <path d="M10 1 C10 1 10.6 6.5 13.5 10 C10.6 13.5 10 19 10 19 C10 19 9.4 13.5 6.5 10 C9.4 6.5 10 1 10 1Z" fill="white" />
+                    <path d="M1 10 C1 10 6.5 10.6 10 13.5 C13.5 10.6 19 10 19 10 C19 10 13.5 9.4 10 6.5 C6.5 9.4 1 10 1 10Z" fill="white" />
+                  </svg>
+                  <span className="text-[14px] font-semibold whitespace-nowrap">Applying Smart Match</span>
+                </div>
                 <div data-name="Row Header" className="flex w-full bg-[#f7f7f7]">
                   {HEADERS.map((header, i) => (
                     <div
@@ -330,32 +340,6 @@ export default function Frame2147240757() {
         </main>
       </div>
 
-      <div
-        className="fixed bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full px-6 py-3 text-white shadow-lg"
-        style={{ background: CTA_GRADIENT }}
-      >
-        <svg width="20" height="20" viewBox="0 0 20 20" className="shrink-0">
-          <circle
-            cx="10"
-            cy="10"
-            r="8"
-            fill="none"
-            stroke="rgba(255,255,255,0.3)"
-            strokeWidth="2"
-          />
-          <circle
-            cx="10"
-            cy="10"
-            r="8"
-            fill="none"
-            stroke="white"
-            strokeWidth="2"
-            strokeDasharray="25 50"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span className="text-[14px] font-semibold whitespace-nowrap">Applying Smart Match</span>
-      </div>
     </div>
   );
 }
